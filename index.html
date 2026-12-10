@@ -260,10 +260,11 @@
         <label class="btn ghost" style="display:inline-block;">Import<input type="file" id="importfile" accept=".json" style="display:none"></label>
       </div>
       <button class="btn ghost" id="sharebtn">📤 Share with a friend</button>
+      <button class="btn ghost" id="pastebtn">📥 Open a shared link</button>
       <button class="btn ghost" id="restorebtn" style="display:none"></button>
       <button class="btn ghost" id="syncbtn">☁️ Set up device sync</button>
       <div class="hint" id="syncstatus"></div>
-      <div class="hint" id="appver" style="opacity:.6">Version 2026-12-10 · share in top bar</div>
+      <div class="hint" id="appver" style="opacity:.6">Version 2026-12-10 · share by link</div>
     </div>
   </div>
 </main>
@@ -1422,72 +1423,134 @@ document.getElementById("filtbtn").onclick = () => {
 };
 
 // ----- share with a friend -----
-// Sends the app link plus a copy of this device's state. The sync token lives under its
-// own localStorage key, so it is never part of store.data and never leaves the device.
+// The whole share travels inside the link: #s=<compressed state>. The friend taps it, the
+// app opens and offers to add the places; no file, no import step. Only what's needed is
+// sent (ratings, notes if chosen, edits, added places). The sync token lives under its own
+// localStorage key and is never part of store.data, so it can't end up in a link.
 const appLink = () => location.origin + location.pathname;
-function shareFile(withNotes) {
-  const d = JSON.parse(JSON.stringify(store.data));
-  if (!withNotes) {
-    d.notes = {};
-    d.custom.forEach(c => { c.note = ""; });
-  }
-  d.shared = { at: new Date().toISOString().slice(0, 10) };
-  return new File([JSON.stringify(d, null, 2)], "cph-places-shared.json", { type: "application/json" });
+const b64u = (bytes) => {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+const unb64u = (str) => {
+  const bin = atob(str.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(bin, ch => ch.charCodeAt(0));
+};
+async function pipeBytes(bytes, stream) {
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
 }
-function downloadFile(f) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(f);
-  a.download = f.name;
-  a.click();
+// "z" = deflate-compressed JSON; "j" = plain JSON for browsers without CompressionStream.
+async function packShare(obj) {
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
+  if (typeof CompressionStream === "function") return "z" + b64u(await pipeBytes(raw, new CompressionStream("deflate-raw")));
+  return "j" + b64u(raw);
+}
+async function unpackShare(code) {
+  const bytes = unb64u(code.slice(1));
+  const raw = code[0] === "z" ? await pipeBytes(bytes, new DecompressionStream("deflate-raw")) : bytes;
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+function shareState(withNotes, from) {
+  const d = store.data, o = { v: 1 };
+  if (from) o.from = from;
+  const put = (k, v) => { if (Array.isArray(v) ? v.length : Object.keys(v).length) o[k] = v; };
+  put("s", d.statuses);
+  if (withNotes) put("n", d.notes);
+  put("c", d.cats); put("a", d.areas); put("m", d.names);
+  put("x", d.custom.map(c => withNotes ? c : { ...c, note: "" }));
+  return o;
+}
+function statusCounts(statuses) {
+  const n = { fav: 0, tried: 0, want: 0 };
+  for (const v of Object.values(statuses)) { if (v === "fav") n.fav++; else if (v === "want") n.want++; else n.tried++; }
+  return n;
 }
 function openShareSheet() {
   const wrap = document.getElementById("sheetwrap");
   const sheet = document.getElementById("sheet");
-  const s = store.data.statuses;
-  const n = { fav: 0, tried: 0, want: 0 };
-  for (const v of Object.values(s)) { if (v === "fav") n.fav++; else if (v === "want") n.want++; else n.tried++; }
+  const n = statusCounts(store.data.statuses);
+  let myName = "";
+  try { myName = localStorage.getItem("cphPlacesMyName") || ""; } catch {}
   sheet.innerHTML = `
     <h2>📤 Share with a friend</h2>
-    <div class="sub">Sends the app link and a file with your ratings (${n.fav} 🎈, ${n.tried} been, ${n.want} ❔ marked),
-      ${store.data.custom.length} added places and edits. Your sync token is never included.</div>
+    <div class="sub">One link with your places in it: ${n.fav} 🎈, ${n.tried} been, ${n.want} ❔,
+      ${store.data.custom.length} added. Your friend taps it and gets them on their map.</div>
+    <p class="lbl">Your name (so they know who it's from)</p>
+    <input type="text" id="sh-name" value="${esc(myName)}" placeholder="e.g. Flavio" autocomplete="off">
     <label class="lbl" style="display:flex;gap:8px;align-items:center;margin-top:12px;">
       <input type="checkbox" id="sh-notes" checked> Include my notes (${Object.keys(store.data.notes).length})
     </label>
-    <p class="lbl">What your friend does</p>
-    <div class="hint">1. Open the link in Safari → Share → <b>Add to Home Screen</b>.<br>
-      2. In the app: <b>Tonight → Import</b>, pick the file. If they've already rated places, theirs are kept.</div>
     <div class="row">
-      <button class="btn" id="sh-go">Share</button>
-      <button class="btn ghost" id="sh-link">Copy link only</button>
+      <button class="btn" id="sh-go">Share link</button>
       <button class="btn ghost" id="closesheet">Close</button>
     </div>
     <div class="hint" id="sh-msg"></div>`;
   const msg = sheet.querySelector("#sh-msg");
-  const text = "My Copenhagen places 🗺️ Open the link in Safari → Share → Add to Home Screen. " +
-    "Then in the app tap Tonight → Import and pick the attached file.";
   sheet.querySelector("#closesheet").onclick = closeSheet;
-  sheet.querySelector("#sh-link").onclick = async () => {
-    try { await navigator.clipboard.writeText(appLink()); msg.textContent = "Link copied ✓"; }
-    catch { msg.textContent = appLink(); }
-  };
   sheet.querySelector("#sh-go").onclick = async () => {
-    const f = shareFile(sheet.querySelector("#sh-notes").checked);
-    const payload = { title: "CPH Places", text: text + "\n" + appLink(), files: [f] };
-    if (navigator.canShare && navigator.canShare(payload)) {
-      try { await navigator.share(payload); closeSheet(); }
+    const from = sheet.querySelector("#sh-name").value.trim();
+    try { localStorage.setItem("cphPlacesMyName", from); } catch {}
+    const url = appLink() + "#s=" + await packShare(shareState(sheet.querySelector("#sh-notes").checked, from));
+    const text = `${from ? from + "'s" : "My"} Copenhagen places 🗺️ Tap the link to open them in the app.`;
+    if (navigator.share) {
+      try { await navigator.share({ title: "CPH Places", text, url }); closeSheet(); }
       catch (err) { if (err.name !== "AbortError") msg.textContent = "Couldn't share: " + err.message; }
       return;
     }
-    // No file sharing here (most desktop browsers): save the file and copy the message instead.
-    downloadFile(f);
-    try { await navigator.clipboard.writeText(text + "\n" + appLink()); msg.textContent = "File saved and message copied — send both to your friend"; }
-    catch { msg.textContent = "File saved — send it with this link: " + appLink(); }
+    try { await navigator.clipboard.writeText(url); msg.textContent = "Link copied ✓ — paste it to your friend"; }
+    catch { msg.textContent = url; }
   };
   wrap.classList.add("on");
   wrap.onclick = (e) => { if (e.target === wrap) closeSheet(); };
 }
 document.getElementById("sharebtn").onclick = openShareSheet;
 document.getElementById("sharetop").onclick = openShareSheet;
+
+// Receiving: a link with #s=… offers to add the places. The friend's own ratings, notes and
+// edits always win; the sharer's deleted places are not passed on.
+async function receiveShare(code) {
+  let o;
+  try { o = await unpackShare(code); } catch { alert("This share link looks broken — ask for a new one."); return; }
+  const incoming = normalizeState({
+    statuses: o.s, notes: o.n, cats: o.c, areas: o.a, names: o.m, custom: o.x, hidden: [],
+  });
+  const n = statusCounts(incoming.statuses);
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const wrap = document.getElementById("sheetwrap");
+  const sheet = document.getElementById("sheet");
+  sheet.innerHTML = `
+    <h2>📥 ${o.from ? esc(o.from) + " shared" : "Shared"} places with you</h2>
+    <div class="sub">${n.fav} 🎈 favourites, ${n.tried} been, ${n.want} ❔ to try,
+      ${incoming.custom.length} extra places, ${Object.keys(incoming.notes).length} notes.
+      Anything you've already rated stays as you have it.</div>
+    <div class="row">
+      <button class="btn" id="rx-add">Add to my map</button>
+      <button class="btn ghost" id="closesheet">No thanks</button>
+    </div>
+    ${standalone ? "" : `<div class="hint">Tip: after adding, tap Share → <b>Add to Home Screen</b> to keep it as an app.
+      If the places don't show up in the home-screen app, paste the same link in <b>Tonight → 📥 Open a shared link</b>.</div>`}`;
+  sheet.querySelector("#closesheet").onclick = closeSheet;
+  sheet.querySelector("#rx-add").onclick = () => {
+    store.data = mergeStates(incoming, store.data);
+    store.save(); closeSheet();
+  };
+  wrap.classList.add("on");
+  wrap.onclick = (e) => { if (e.target === wrap) closeSheet(); };
+}
+function checkShareHash() {
+  const m = location.hash.match(/^#s=([zj][A-Za-z0-9_-]+)$/);
+  if (!m) return;
+  history.replaceState(null, "", appLink()); // so a reload doesn't offer it again
+  receiveShare(m[1]);
+}
+window.addEventListener("hashchange", checkShareHash);
+document.getElementById("pastebtn").onclick = () => {
+  const t = prompt("Paste the shared link");
+  const m = t && t.match(/#s=([zj][A-Za-z0-9_-]+)/);
+  if (t && !m) alert("That doesn't look like a CPH Places share link");
+  if (m) receiveShare(m[1]);
+};
 
 // ----- nav / search -----
 document.querySelectorAll("nav button").forEach(b => {
@@ -1532,6 +1595,7 @@ function render() {
   document.getElementById("syncbtn").textContent = syncToken() ? "☁️ Device sync: on" : "☁️ Set up device sync";
 }
 render();
+checkShareHash();
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js");
