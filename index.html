@@ -33,7 +33,13 @@
   header { padding: 10px 14px 6px; flex: none; }
   .headrow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   header h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
-  #addbtn {
+  .headbtns { display: flex; align-items: center; gap: 8px; }
+  #sharetop {
+    border: 1.5px solid var(--line); background: var(--panel); font-size: 16px; line-height: 1;
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer; padding: 0;
+  }
+  @media (max-width: 400px) { .addword { display: none; } }
+  #addbtn { white-space: nowrap;
     border: none; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
     padding: 7px 13px; border-radius: 999px; cursor: pointer;
   }
@@ -201,7 +207,7 @@
   }
   #filtbtn.active { border-color: var(--accent); color: var(--accent); }
   /* Folded: the chip rows go away and the map gets the room; the counts line and its button stay. */
-  body.folded .chiprow, body.folded #timeplan { display: none; }
+  body.folded > .chiprow, body.folded > #timeplan { display: none; }
   .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 </style>
 </head>
@@ -210,7 +216,7 @@
 <header>
   <div class="headrow">
     <h1>CPH Places</h1>
-    <button id="addbtn">＋ Add place</button>
+    <span class="headbtns"><button id="sharetop" aria-label="Share with a friend" title="Share with a friend">📤</button><button id="addbtn">＋ Add<span class="addword"> place</span></button></span>
   </div>
   <input id="search" type="search" placeholder="Search places, areas, notes…">
 </header>
@@ -251,6 +257,7 @@
       <button class="btn ghost" id="restorebtn" style="display:none"></button>
       <button class="btn ghost" id="syncbtn">☁️ Set up device sync</button>
       <div class="hint" id="syncstatus"></div>
+      <div class="hint" id="appver" style="opacity:.6">Version 2026-12-10 · share in top bar</div>
     </div>
   </div>
 </main>
@@ -1368,7 +1375,7 @@ function downloadFile(f) {
   a.download = f.name;
   a.click();
 }
-document.getElementById("sharebtn").onclick = () => {
+function openShareSheet() {
   const wrap = document.getElementById("sheetwrap");
   const sheet = document.getElementById("sheet");
   const s = store.data.statuses;
@@ -1413,7 +1420,9 @@ document.getElementById("sharebtn").onclick = () => {
   };
   wrap.classList.add("on");
   wrap.onclick = (e) => { if (e.target === wrap) closeSheet(); };
-};
+}
+document.getElementById("sharebtn").onclick = openShareSheet;
+document.getElementById("sharetop").onclick = openShareSheet;
 
 // ----- nav / search -----
 document.querySelectorAll("nav button").forEach(b => {

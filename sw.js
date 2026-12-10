@@ -1,5 +1,5 @@
 // Minimal offline cache for the app shell (map tiles stay online-only).
-const CACHE = "cph-places-v1";
+const CACHE = "cph-places-v2";
 const SHELL = ["./", "index.html", "places.js", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
@@ -18,7 +18,10 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request)
+    // Same-origin files revalidate on every load ("no-cache" sends the ETag and usually gets
+    // a tiny 304), so a deploy shows up on the next open instead of up to 10 minutes later
+    // when GitHub Pages' max-age runs out.
+    fetch(e.request, new URL(e.request.url).origin === location.origin ? { cache: "no-cache" } : undefined)
       .then((res) => {
         if (new URL(e.request.url).origin === location.origin) {
           const copy = res.clone();
