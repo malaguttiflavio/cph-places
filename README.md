@@ -26,11 +26,11 @@ A single-page web app, no build step, no backend:
 - Your personal state (to try ❔ / been 👍👎 / favorite 🎈, notes, category edits, added/deleted places) lives in the browser's localStorage.
   On the map each place is its category's emoji; the ring around it is the status.
   Use **Tonight → Export my data** to back it up, **Import** to restore.
-- **Share with a friend** (Tonight → 📤): sends the app link plus a copy of your state through the phone's
-  share sheet (or saves the file and copies the message where file sharing isn't supported), with or
-  without your notes. The sync token is stored under its own key, so it is never in the file. The file is
-  marked as shared, so importing it on a phone that already has ratings merges it in — the friend's own
-  ratings and notes win — instead of replacing them. A plain backup still replaces, as before.
+- **Share with a friend** (📤 in the top bar, or Tonight): makes one link with your ratings, edits, added
+  places and (optionally) notes packed into it — `#s=` plus deflate-compressed JSON, ~1–2 KB for a full list.
+  The friend taps it, the app asks "Add to my map?", and merges it in: their own ratings and notes always
+  win, and your deleted places aren't passed on. The sync token lives under its own key, so it never goes
+  into a link. iPhone home-screen apps don't open links, so **Tonight → 📥 Open a shared link** takes a pasted one.
 - **Device sync** (optional): Tonight → ☁️ Set up device sync. State syncs through the private repo
   `cph-places-data` (file `user-state.json`) using a fine-grained GitHub token scoped to only that repo
   (Contents: read/write). Pulls on open and on returning to the app; pushes ~1.5s after any change.
