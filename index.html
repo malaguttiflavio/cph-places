@@ -406,6 +406,7 @@ function normalizeState(d) {
   d.names ||= {};   // per-place name overrides
   d.custom ||= [];  // places added in-app
   d.hidden ||= [];  // stock places the user deleted
+  foldMerged(d);
   foldBuiltins(d);
   return d;
 }
@@ -413,6 +414,30 @@ function normalizeState(d) {
 // id. When that happens, retire the in-app copy so it isn't shown twice, carrying anything
 // that differs from the built-in entry (note, name, categories, area) into the per-place
 // overrides so no edit is lost. Idempotent: runs wherever state enters (load, sync, import).
+// Duplicates merged in the data (MERGED_IDS in places.js: retired id -> kept id). Move what
+// was saved under the retired id onto the kept one without overwriting anything already
+// there; for ratings, keep the more telling one (favourite > been > to try).
+const STATUS_RANK = { fav: 3, beenplus: 2, beenminus: 2, want: 1 };
+function foldMerged(d) {
+  const merged = typeof MERGED_IDS !== "undefined" ? MERGED_IDS : {};
+  for (const [old, keep] of Object.entries(merged)) {
+    const copy = d.custom.find(c => c.id === old);
+    if (copy && copy.note && d.notes[keep] == null) d.notes[keep] = copy.note;
+    d.custom = d.custom.filter(c => c.id !== old);
+    const a = d.statuses[old], b = d.statuses[keep];
+    if (a && (!b || (STATUS_RANK[a] || 0) > (STATUS_RANK[b] || 0))) d.statuses[keep] = a;
+    if (d.notes[old] != null) {
+      if (d.notes[keep] == null || d.notes[keep] === "") d.notes[keep] = d.notes[old];
+      else if (d.notes[old] && !d.notes[keep].includes(d.notes[old])) d.notes[keep] += " · " + d.notes[old];
+    }
+    for (const k of ["cats", "areas", "names"]) if (d[k][old] && !d[k][keep]) d[k][keep] = d[k][old];
+    for (const k of ["statuses", "notes", "cats", "areas", "names"]) delete d[k][old];
+    d.hidden = d.hidden.filter(id => id !== old);
+  }
+}
+// The long "Name, street 1, 1234 City" form that Google imports gave an added place isn't a
+// rename: names whose letters start with the built-in name's are the same name.
+const nameKey = (n) => n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 function foldBuiltins(d) {
   const builtin = new Map();
   const lists = typeof CITIES !== "undefined" ? Object.values(CITIES).map(c => c.places()) : [PLACES];
@@ -422,9 +447,10 @@ function foldBuiltins(d) {
     const b = builtin.get(c.id);
     if (!b) return true;
     if (c.note && d.notes[c.id] == null) d.notes[c.id] = c.note;
-    if (c.name && c.name !== b.name && !d.names[c.id]) d.names[c.id] = c.name;
+    const was = b.was || {}; // values the data itself has since corrected
+    if (c.name && c.name !== b.name && c.name !== was.name && !nameKey(c.name).startsWith(nameKey(b.name)) && !d.names[c.id]) d.names[c.id] = c.name;
     if (c.cats && c.cats.join() !== b.cats.join() && !d.cats[c.id]) d.cats[c.id] = c.cats;
-    if (c.area && c.area !== b.area && !d.areas[c.id]) d.areas[c.id] = c.area;
+    if (c.area && c.area !== b.area && c.area !== was.area && !d.areas[c.id]) d.areas[c.id] = c.area;
     moved++;
     return false;
   });

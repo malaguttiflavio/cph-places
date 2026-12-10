@@ -163,104 +163,93 @@ p161,Café Salonen,Indre By,cafe,,,,no hours found
 p162,Rust,Nørrebro,stage club,,,,event-based — check rust.dk
 c1785482907116,"Café og Antik",Frederiksberg,cafe work parents,,,,added in the app — hours not checked
 c1785485366663,"Hart",Frederiksberg,cafe,,,,added in the app — hours not checked
-c1785533380321,"Café Hjørnet",Frederiksberg,bar,,,,added in the app — hours not checked
 c1785589686027,"Oliver’s Oase",Frederiksberg,cafe parents,,,,added in the app — hours not checked
 c1785594474230,"Strangas Gyros",Frederiksberg,street,,,,added in the app — hours not checked
 c1787431173311,"Rist",Frederiksberg,cafe,,,,added in the app — hours not checked
 c1787481287487,"Drop Inn",Indre By,jazz,,,,added in the app — hours not checked
-c1787499944100,"Peaceful Waterfall, 2000 Frederiksberg",Frederiksberg,sight,,,,added in the app — hours not checked
-c1787522011885,"Kælkebakke ved Valby, Sledding",Frederiksberg,sight,,,,added in the app — hours not checked
-c1787522105131,"Norske Bro, 2000 Frederiksberg",Frederiksberg,sight,,,,added in the app — hours not checked
+c1787499944100,"Peaceful Waterfall",Frederiksberg,sight,,,,added in the app — hours not checked
+c1787522011885,"Kælkebakke ved Valby (sledding)",Frederiksberg,sight,,,,added in the app — hours not checked
+c1787522105131,"Norske Bro",Frederiksberg,sight,,,,added in the app — hours not checked
 c1787572040726,"Jakobs Hjørne",Frederiksberg,cafe work,,,,added in the app — hours not checked
-c1787585494006,"DILLON, Tåsingegade 51, 2100 København",Østerbro,dessert date,,,,added in the app — hours not checked
-c1787588859571,"Le Gourmand, Værnedamsvej 3a, 1819 Frederiksberg",Frederiksberg,grocery,,,,added in the app — hours not checked
-c1787589019430,"Thiemers, Tullinsgade 24, 1618 København",Frederiksberg,books wine cafe,,,,added in the app — hours not checked
-c1787589916300,"Pizzicato, Gl. Kongevej 101, 1850 Frederiksberg",Frederiksberg,street,,,,added in the app — hours not checked
-c1787599727901,"Poulette, Møllegade 1, 2200 København",Nørrebro,street,,,,added in the app — hours not checked
-c1787830580112,"Flindt & Ørsted, Nørre Farimagsgade 6, 1364 København",Indre By,cafe bakery street sight parents,,,,added in the app — hours not checked
-c1787830687490,"Riviera",Indre By,cafe bakery parents,,,,added in the app — hours not checked
-c1787959440493,"Bar Vitrine, Møntergade 5, 1116 København",Indre By,bar street,,,,added in the app — hours not checked
-c1787959522198,"Kødbyens Fiskebar, Flæsketorvet 100, 1711 København",Indre By,other,,,,added in the app — hours not checked
-c1787959614388,"ESSE Restaurant, Trelleborggade 13a, 2100 København",Nordhavn,restaurant,,,,added in the app — hours not checked
+c1787585494006,"DILLON",Østerbro,dessert date,,,,added in the app — hours not checked
+c1787588859571,"Le Gourmand",Frederiksberg,grocery,,,,added in the app — hours not checked
+c1787589019430,"Thiemers",Frederiksberg,books wine cafe,,,,added in the app — hours not checked
+c1787599727901,"Poulette",Nørrebro,street,,,,added in the app — hours not checked
+c1787959440493,"Bar Vitrine",Indre By,bar street,,,,added in the app — hours not checked
+c1787959522198,"Kødbyens Fiskebar",Indre By,other,,,,added in the app — hours not checked
+c1787959614388,"ESSE Restaurant",Nordhavn,restaurant,,,,added in the app — hours not checked
 c1787959690438,"Restaurant Lille Mølle",Amager,restaurant,,,,added in the app — hours not checked
 c1787959779805,"Omegn & Venner",Indre By,street grocery,,,,added in the app — hours not checked
 c1787959866211,"Auren",Frederiksberg,street bakery cafe,,,,added in the app — hours not checked
-c1787959925756,"Diamond Slice, Blågårdsgade 27, 2200 København",Nørrebro,wine street,,,,added in the app — hours not checked
-c1787959972731,"Restaurant Calma, Jægersborggade 34, 2200 København",Nørrebro,restaurant,,,,added in the app — hours not checked
-c1787960036417,"akmē, Sandkaj 39, 2150 København",Nordhavn,restaurant,,,,added in the app — hours not checked
-c1787960085213,"Admiralgade 26, Admiralgade 26, 1066 København",Indre By,restaurant,,,,added in the app — hours not checked
-c1787960126035,"Bottega Barlie, Fredericiagade 78, 1310 København",Indre By,restaurant,,,,added in the app — hours not checked
-c1787960175240,"Alouette, Kronprinsessegade 8, 1306 København",Indre By,restaurant,,,,added in the app — hours not checked
-c1787960229039,"Ancestrale, Oehlenschlægersgade 12, st th, 1663 København",Vesterbro,restaurant,,,,added in the app — hours not checked
-c1787960287884,"Rascal, H. C. Ørsteds Vej 38, 1879 Frederiksberg",Frederiksberg,wine restaurant,,,,added in the app — hours not checked
-c1787960341236,"Ved Stranden 10, Ved Stranden 10, 1061 København",Indre By,wine restaurant,,,,added in the app — hours not checked
-c1787960400010,"Villette, Fælledvej 12, 2200 København",Nørrebro,bakery wine restaurant,,,,added in the app — hours not checked
-c1787960461006,"Pineau, Sønder Blvd. 58, 1720 København",Vesterbro,wine,,,,added in the app — hours not checked
+c1787959925756,"Diamond Slice",Nørrebro,wine street,,,,added in the app — hours not checked
+c1787959972731,"Restaurant Calma",Nørrebro,restaurant,,,,added in the app — hours not checked
+c1787960036417,"akmē",Nordhavn,restaurant,,,,added in the app — hours not checked
+c1787960085213,"Admiralgade 26",Indre By,restaurant,,,,added in the app — hours not checked
+c1787960126035,"Bottega Barlie",Indre By,restaurant,,,,added in the app — hours not checked
+c1787960175240,"Alouette",Indre By,restaurant,,,,added in the app — hours not checked
+c1787960229039,"Ancestrale",Vesterbro,restaurant,,,,added in the app — hours not checked
+c1787960287884,"Rascal",Frederiksberg,wine restaurant,,,,added in the app — hours not checked
+c1787960341236,"Ved Stranden 10",Indre By,wine restaurant,,,,added in the app — hours not checked
+c1787960400010,"Villette",Nørrebro,bakery wine restaurant,,,,added in the app — hours not checked
+c1787960461006,"Pineau",Vesterbro,wine,,,,added in the app — hours not checked
 c1788011242874,"Vinstuen 29",Frederiksberg,bar,,,,added in the app — hours not checked
-c1788425540565,"Bootleggers, Linnésgade 16D, 1361 København",Indre By,bar,,,,added in the app — hours not checked
-c1788425629579,"Emmerys, Øster Farimagsgade 39, 2100 København",Østerbro,bakery cafe,,,,added in the app — hours not checked
-c1788800831818,"Emiliana Italiana Pizza, Vodroffsvej 19, 1900 Frederiksberg",Frederiksberg,street,,,,added in the app — hours not checked
-c1788827169951,"Café Dyrehaven, Sønder Blvd. 72, 1720 København",Vesterbro,bar date,,,,added in the app — hours not checked
-c1788883366992,"Spisehuset 1820, Frederiksberg Allé 31, 1820 Frederiksberg",Frederiksberg,cafe bar wine restaurant,,,,added in the app — hours not checked
-c1789087329694,"Alexandra, Nørregade 1, 1165 København",Indre By,jazz bar club,,,,added in the app — hours not checked
-c1789087522520,"Nørregade 1, 1165 København",Indre By,bar,,,,added in the app — hours not checked
-c1789087581859,"Oche Nørregade 1, 1165 København",Indre By,bar,,,,added in the app — hours not checked
-c1789223939253,"Buna & Co., Vesterbrogade 108, 1620 København",Vesterbro,cafe,,,,added in the app — hours not checked
-c1789225144393,"Kebaba, Gl. Kongevej 102, 1850 Frederiksberg",Frederiksberg,street,,,,added in the app — hours not checked
-c1789234656259,"Cafe Intime, Allegade 25, 2000 Frederiksberg",Frederiksberg,bar wine,,,,added in the app — hours not checked
-c1789590452164,"Ma Cuisine, Ravnsborggade 19, 2200 København",Nørrebro,restaurant date wine,,,,added in the app — hours not checked
-c1789590500326,"Osteria 16, Ravnsborggade 14B, 2200 København",Nørrebro,restaurant,,,,added in the app — hours not checked
-c1789590544929,"La Propina, Ravnsborggade 20a, 2200 København N",Nørrebro,restaurant,,,,added in the app — hours not checked
-c1789610603481,"Caronte, Fadet 31, 1799 København",Indre By,restaurant date,,,,added in the app — hours not checked
-c1789610685625,"Dansehallerne, Franciska Clausens Pl. 27, 1799 København",Indre By,stage,,,,added in the app — hours not checked
-c1789742873823,"Hart, Franciska Clausens Pl. 29, 1799 København",Indre By,cafe bakery,,,,added in the app — hours not checked
-c1789742948006,"Hos Robert, Vesterbrogade 161, 1800 Frederiksberg",Frederiksberg,bar,,,,added in the app — hours not checked
-c1789753611529,"ÅBEN Carlsberg Byen, Franciska Clausens Pl. 29, 1799 København",Indre By,bar,,,,added in the app — hours not checked
-c1789756578672,"Vega, Enghavevej 40, 1674 København",Vesterbro,stage,,,,added in the app — hours not checked
-c1789757446607,"Operaen, Psyak 61C, 1440 København",Amager,cafe bar jazz,,,,added in the app — hours not checked
-c1789757580686,"Kani, Vesterbrogade 196, 1800 Frederiksberg",Frederiksberg,bakery,,,,added in the app — hours not checked
-c1789757732803,"Andersen Bakery, Thorshavnsgade 26, 2300 København",Frederiksberg,bakery,,,,added in the app — hours not checked
-c1789767017516,"Le Mont Blanc, Gl. Kongevej 173, 1850 Frederiksberg",Frederiksberg,street,,,,added in the app — hours not checked
-c1790085662830,"ORSA, Vesterbrogade 46, 1620 København",Indre By,cafe parents,,,,added in the app — hours not checked
-c1790113176350,"Det Kgl. Bibliotek, The Royal Library, Søren Kierkegaards Pl. 1, 1221 København",Christianshavn,sight museum parents,,,,added in the app — hours not checked
-c1790113223824,"Garden of the Royal Library, Proviantpassagen 1, 1218 København",Christianshavn,sight parents,,,,added in the app — hours not checked
-c1790507113294,"Væskebalancen Blågårdsgade - Bar & Bottleshop, Blågårdsgade 21, 2200 København",Nørrebro,bar,,,,added in the app — hours not checked
-c1790514865247,"Christiania Jazz Club, Psyak 61A, 1440 København",Amager,jazz,,,,added in the app — hours not checked
-c1790515237565,"Kanal Bodega, Overgaden Oven Vandet 36, 1415 København",Christianshavn,bar,,,,added in the app — hours not checked
-c1790515350892,"Cafe Stærkodder, Sankt Annæ Gade, 1414 København",Christianshavn,bar,,,,added in the app — hours not checked
-c1790520676745,"Moon Fisher, 1440 København",Amager,bar jazz,,,,added in the app — hours not checked
-c1790617365440,"Warpigs Brewpub, Flæsketorvet 25, 37, 1711 København",Indre By,restaurant,,,,added in the app — hours not checked
-c1790776261550,"Falernum, Værnedamsvej 16, 1619 København",Vesterbro,wine restaurant,,,,added in the app — hours not checked
-c1790848624187,"Pauseriet, Vodroffsvej 2A, 1900 Frederiksberg",Frederiksberg,cafe,,,,added in the app — hours not checked
-c1790859253350,"Copenhagen Coffee Lab & Bakery, Vesterbrogade 186, 1800 Frederiksberg",Frederiksberg,cafe,,,,added in the app — hours not checked
-c1790974957402,"KIHOSKH, Sønder Blvd. 53, 1720 København",Vesterbro,bar date,,,,added in the app — hours not checked
-c1790979688787,"Fermentoren, Halmtorvet 29C, 1700 København",Indre By,bar,,,,added in the app — hours not checked
-c1791115599813,"Mochi time Cph Torvehallerne, Frederiksborggade 21, 1360 København",Indre By,dessert,,,,added in the app — hours not checked
-c1791124819031,"Gl. Humlebæk Kro, Humlebæk Strandvej 2A, 3050 Humlebæk",Indre By,trip restaurant,,,,added in the app — hours not checked
-c1791834607747,"Cafe Blue Hour, Store Kongensgade 36, 1264 København, Denmark",Indre By,bar wine cafe,,,,added in the app — hours not checked
-c1793309335171,"Eiffel bar, Wildersgade 58, 1408 København",Christianshavn,bar,,,,added in the app — hours not checked
-c1793445228696,"Grand Teatret, Mikkel Bryggers Gade 8, 1460 København",Indre By,museum,,,,added in the app — hours not checked
-c1794004095092,"Kølsters Tolv Haner, Rantzausgade 56, 2200 København",Nørrebro,bar date,,,,added in the app — hours not checked
-c1794011539274,"Tjili Pop, Rantzausgade 28, 2200 København",Nørrebro,bar date cafe,,,,added in the app — hours not checked
-c1794330186205,"BAR ENGHAVEN, Enghave Pl. 4, 1670 København",Indre By,bar,,,,added in the app — hours not checked
-c1794344200202,"Osborne - Elmegade 23, Elmegade 23, 2200 København",Nørrebro,bar,,,,added in the app — hours not checked
-c1794349735372,"Barbarian, Blågårdsgade 4, 2200 København",Nørrebro,bar wine,,,,added in the app — hours not checked
-c1794501466299,"Agostino Restaurant, Vesterbrogade 13, 1620 København",Indre By,restaurant,,,,added in the app — hours not checked
-c1794673296858,"Bo-Bi Bar, Klareboderne 14, 1115 København",Indre By,bar,,,,added in the app — hours not checked
-c1794792964726,"Nyboder 17th century houses, Sankt Pauls Gade 24, 1313 København",Indre By,museum sight,,,,added in the app — hours not checked
+c1788425540565,"Bootleggers",Indre By,bar,,,,added in the app — hours not checked
+c1788425629579,"Emmerys",Østerbro,bakery cafe,,,,added in the app — hours not checked
+c1788800831818,"Emiliana Italiana Pizza",Frederiksberg,street,,,,added in the app — hours not checked
+c1788827169951,"Café Dyrehaven",Vesterbro,bar date,,,,added in the app — hours not checked
+c1788883366992,"Spisehuset 1820",Frederiksberg,cafe bar wine restaurant,,,,added in the app — hours not checked
+c1789087329694,"Alexandra",Indre By,jazz bar club,,,,added in the app — hours not checked
+c1789087522520,"Nørregade 1",Indre By,bar,,,,added in the app — hours not checked
+c1789087581859,"Oche",Indre By,bar,,,,added in the app — hours not checked
+c1789223939253,"Buna & Co.",Vesterbro,cafe,,,,added in the app — hours not checked
+c1789225144393,"Kebaba",Frederiksberg,street,,,,added in the app — hours not checked
+c1789234656259,"Cafe Intime",Frederiksberg,bar wine,,,,added in the app — hours not checked
+c1789590452164,"Ma Cuisine",Nørrebro,restaurant date wine,,,,added in the app — hours not checked
+c1789590500326,"Osteria 16",Nørrebro,restaurant,,,,added in the app — hours not checked
+c1789590544929,"La Propina",Nørrebro,restaurant,,,,added in the app — hours not checked
+c1789610603481,"Caronte",Indre By,restaurant date,,,,added in the app — hours not checked
+c1789610685625,"Dansehallerne",Indre By,stage,,,,added in the app — hours not checked
+c1789742873823,"Hart",Indre By,cafe bakery,,,,added in the app — hours not checked
+c1789742948006,"Hos Robert",Frederiksberg,bar,,,,added in the app — hours not checked
+c1789753611529,"ÅBEN Carlsberg Byen",Indre By,bar,,,,added in the app — hours not checked
+c1789756578672,"Vega",Vesterbro,stage,,,,added in the app — hours not checked
+c1789757446607,"Operaen",Amager,cafe bar jazz,,,,added in the app — hours not checked
+c1789757732803,"Andersen Bakery",Frederiksberg,bakery,,,,added in the app — hours not checked
+c1790085662830,"ORSA",Indre By,cafe parents,,,,added in the app — hours not checked
+c1790113176350,"Det Kgl. Bibliotek (The Royal Library)",Christianshavn,sight museum parents,,,,added in the app — hours not checked
+c1790113223824,"Garden of the Royal Library",Christianshavn,sight parents,,,,added in the app — hours not checked
+c1790515237565,"Kanal Bodega",Christianshavn,bar,,,,added in the app — hours not checked
+c1790515350892,"Cafe Stærkodder",Christianshavn,bar,,,,added in the app — hours not checked
+c1790520676745,"Moon Fisher",Amager,bar jazz,,,,added in the app — hours not checked
+c1790617365440,"Warpigs Brewpub",Indre By,restaurant,,,,added in the app — hours not checked
+c1790848624187,"Pauseriet",Frederiksberg,cafe,,,,added in the app — hours not checked
+c1790859253350,"Copenhagen Coffee Lab & Bakery",Frederiksberg,cafe,,,,added in the app — hours not checked
+c1790974957402,"KIHOSKH",Vesterbro,bar date,,,,added in the app — hours not checked
+c1790979688787,"Fermentoren",Indre By,bar,,,,added in the app — hours not checked
+c1791115599813,"Mochi time Cph Torvehallerne",Indre By,dessert,,,,added in the app — hours not checked
+c1791124819031,"Gl. Humlebæk Kro",Indre By,trip restaurant,,,,added in the app — hours not checked
+c1791834607747,"Cafe Blue Hour",Indre By,bar wine cafe,,,,added in the app — hours not checked
+c1793309335171,"Eiffel bar",Christianshavn,bar,,,,added in the app — hours not checked
+c1793445228696,"Grand Teatret",Indre By,museum,,,,added in the app — hours not checked
+c1794011539274,"Tjili Pop",Nørrebro,bar date cafe,,,,added in the app — hours not checked
+c1794330186205,"BAR ENGHAVEN",Indre By,bar,,,,added in the app — hours not checked
+c1794344200202,"Osborne",Nørrebro,bar,,,,added in the app — hours not checked
+c1794349735372,"Barbarian",Nørrebro,bar wine,,,,added in the app — hours not checked
+c1794501466299,"Agostino Restaurant",Indre By,restaurant,,,,added in the app — hours not checked
+c1794673296858,"Bo-Bi Bar",Indre By,bar,,,,added in the app — hours not checked
+c1794792964726,"Nyboder 17th century houses",Indre By,museum sight,,,,added in the app — hours not checked
 c1795047672575,"Frederik",Indre By,museum sight,,,,added in the app — hours not checked
-c1795196715407,"Il_mattarello, Linnésgade 17, 1363 København",Indre By,restaurant,,,,added in the app — hours not checked
-c1795203634508,"Misterbianco Pasta Bar, Vesterbrogade 30, 1620 København",Indre By,restaurant,,,,added in the app — hours not checked
+c1795196715407,"Il Mattarello",Indre By,restaurant,,,,added in the app — hours not checked
+c1795203634508,"Misterbianco Pasta Bar",Indre By,restaurant,,,,added in the app — hours not checked
 c1795365166917,"20 grams coffee",Indre By,cafe work,,,,added in the app — hours not checked
-c1795795610911,"Bar Pinotto, Holmbladsgade 70E, 2300 København",Amager,wine,,,,added in the app — hours not checked
-c1795803689626,"Bæst, Guldbergsgade 29, 2200 København",Nørrebro,restaurant wine,,,,added in the app — hours not checked
-c1796050888437,"The Royal Danish Academy of Music, Rosenørns Alle 22, 1970 Frederiksberg",Frederiksberg,museum jazz,,,,added in the app — hours not checked
-c1796401115317,"Reservoir Kbh, Bryggernes Plads 10, 1799 København",Indre By,stage,,,,added in the app — hours not checked
-c1796405762200,"Kabys, Nansensgade 64, 1366 København",Indre By,wine bar street,,,,added in the app — hours not checked
-c1796406355112,"Kalaset, Vendersgade 16, 1363 København",Indre By,cafe bar restaurant wine street,,,,added in the app — hours not checked
-c1796413913962,"Melo, Peder Hvitfeldts Stræde 17, 1173 København",Indre By,wine date,,,,added in the app — hours not checked
+c1795795610911,"Bar Pinotto",Amager,wine,,,,added in the app — hours not checked
+c1795803689626,"Bæst",Nørrebro,restaurant wine,,,,added in the app — hours not checked
+c1796050888437,"The Royal Danish Academy of Music",Frederiksberg,museum jazz,,,,added in the app — hours not checked
+c1796401115317,"Reservoir Kbh",Indre By,stage,,,,added in the app — hours not checked
+c1796405762200,"Kabys",Indre By,wine bar street,,,,added in the app — hours not checked
+c1796406355112,"Kalaset",Indre By,cafe bar restaurant wine street,,,,added in the app — hours not checked
+c1796413913962,"Melo",Indre By,wine date,,,,added in the app — hours not checked
 c1796567628001,"Lau",Frederiksberg,bakery cafe wine street,,,,added in the app — hours not checked
-c1796663786434,"Il_mattarello, Linnésgade 17, 1363 København",Indre By,restaurant,,,,added in the app — hours not checked
-c1796663861630,"Le Petit Vinbar, Frederiksborggade 21, 1360 København",Indre By,wine,,,,added in the app — hours not checked
-c1796682899016,"Grannys House, H. C. Ørsteds Vej 23, 1879 Frederiksberg",Frederiksberg,cafe,,,,added in the app — hours not checked
-c1796750108175,"v.Lo Wine Bar, Istedgade 61, 1650 København",Vesterbro,wine,,,,added in the app — hours not checked
+c1796663861630,"Le Petit Vinbar",Indre By,wine,,,,added in the app — hours not checked
+c1796682899016,"Grannys House",Frederiksberg,cafe,,,,added in the app — hours not checked
+c1796750108175,"v.Lo Wine Bar",Vesterbro,wine,,,,added in the app — hours not checked
