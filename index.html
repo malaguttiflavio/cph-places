@@ -171,7 +171,6 @@
   .item .hrs { font-size: 12.5px; font-weight: 600; margin: 1px 0; }
   .hrs.open, .hrsnow.open { color: var(--been); }
   .hrs.shut, .hrsnow.shut { color: var(--muted); }
-  .emojipin .pin.shut { opacity: 0.38; }
   .emojipin .pin.faded { opacity: 0.16; }
   .hrsnow { font-size: 14.5px; font-weight: 600; margin: 2px 0 6px; }
   .hrsweek { border-collapse: collapse; font-size: 13.5px; width: 100%; max-width: 280px; }
@@ -264,7 +263,7 @@
       <button class="btn ghost" id="restorebtn" style="display:none"></button>
       <button class="btn ghost" id="syncbtn">☁️ Set up device sync</button>
       <div class="hint" id="syncstatus"></div>
-      <div class="hint" id="appver" style="opacity:.6">Version 2026-12-10 · share by link</div>
+      <div class="hint" id="appver" style="opacity:.6">Version 2026-12-10 · only 👎 fade</div>
     </div>
   </div>
 </main>
@@ -744,9 +743,9 @@ function renderMap() {
     const size = pinSize() + (st === "fav" ? 5 : 0);
     const icon = L.divIcon({
       className: "emojipin",
-      // Known-closed pins fade back rather than vanish — a map that empties out as
-      // the evening goes on is more disorienting than one that dims.
-      html: `<div class="pin ${st}${hoursState(p, whenSelected())?.open === false ? " shut" : ""}${offRoute(p) ? " faded" : ""}" style="--s:${size}px">${c0.emoji}</div>`,
+      // Only 👎 places fade by default (closed-now dimming read as a glitch); off-route
+      // pins fade only while a route is shown.
+      html: `<div class="pin ${st}${offRoute(p) ? " faded" : ""}" style="--s:${size}px">${c0.emoji}</div>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
       popupAnchor: [0, -size / 2],
