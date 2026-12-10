@@ -27,12 +27,15 @@ A single-page web app, no build step, no backend:
   timezone (`CITIES` in index.html). Statuses, notes and edits share one store keyed by place ID —
   Barcelona IDs start with `b` so they can't collide — so sync and export cover both cities.
   Places added in the app belong to the city you added them in; older ones are Copenhagen's.
+  An added place can later be moved into the data file with the same id: the app then retires its in-app
+  copy and keeps any differing name, categories, area or note as overrides (`foldBuiltins`).
 - **[places.js](places.js)** — the data: one entry per place (imported from a Google Maps saved list)
 - Your personal state (to try ❔ / been 👍👎 / favorite 🎈, notes, category edits, added/deleted places) lives in the browser's localStorage.
   On the map each place is its category's emoji; the ring around it is the status.
   Use **Tonight → Export my data** to back it up, **Import** to restore.
 - **Share with a friend** (📤 in the top bar, or Tonight): makes one link with your ratings, edits, added
-  places and (optionally) notes packed into it — `#s=` plus deflate-compressed JSON, ~1–2 KB for a full list.
+  places and (optionally) notes packed into it — `#s=` plus deflate-compressed JSON, ~1.3 KB for a full list.
+  Ratings are grouped by status with ids written as base-36 gaps; older plain links still open.
   The friend taps it, the app asks "Add to my map?", and merges it in: their own ratings and notes always
   win, and your deleted places aren't passed on. The sync token lives under its own key, so it never goes
   into a link. iPhone home-screen apps don't open links, so **Tonight → 📥 Open a shared link** takes a pasted one.
