@@ -206,7 +206,6 @@ const PLACES = [
   { id: "c1788827169951", name: "Café Dyrehaven", cats: ["bar", "date"], area: "Vesterbro", address: "Sønder Blvd. 72, 1720 København", lat: 55.6656681, lng: 12.5496042 },
   { id: "c1788883366992", name: "Spisehuset 1820", cats: ["cafe", "bar", "wine", "restaurant"], area: "Frederiksberg", address: "Paludan Müllers Vej 1, 1815 Frederiksberg", lat: 55.6734672, lng: 12.5426945 },
   { id: "c1789087329694", name: "Alexandra", cats: ["jazz", "bar", "club"], area: "Indre By", address: "Nørregade 1, 1165 København", lat: 55.6786024, lng: 12.5720578 },
-  { id: "c1789087522520", name: "Nørregade 1", cats: ["bar"], area: "Indre By", address: "Nørregade 1, 1165 Copenhagen", lat: 55.6786024, lng: 12.5720578 },
   { id: "c1789087581859", name: "Oche", cats: ["bar"], area: "Indre By", address: "Nørregade 1, 1165 København", lat: 55.6786024, lng: 12.5720578 },
   { id: "c1789223939253", name: "Buna & Co.", cats: ["cafe"], area: "Vesterbro", address: "Vesterbrogade 108, 1620 København", lat: 55.6716743, lng: 12.545354 },
   { id: "c1789225144393", name: "Kebaba", cats: ["street"], area: "Frederiksberg", address: "Gl. Kongevej 102, 1850 Frederiksberg", lat: 55.6758641, lng: 12.5446954 },
@@ -303,5 +302,6 @@ const MERGED_IDS = {
   "c1790514865247": "p112",
   "c1790776261550": "p84",
   "c1794004095092": "p14",
-  "c1796663786434": "c1795196715407"
+  "c1796663786434": "c1795196715407",
+  "c1789087522520": "c1789087329694"
 };
