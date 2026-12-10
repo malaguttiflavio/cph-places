@@ -74,6 +74,7 @@
     border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 1px 4px rgba(0,0,0,.35);
   }
   #listview { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 14px 20px; }
+  #routeview { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .item {
     display: flex; align-items: center; gap: 10px; padding: 11px 12px; margin-bottom: 8px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
@@ -90,11 +91,13 @@
   .badge.beenplus  { border-color: var(--been); color: var(--been); }
   .badge.beenminus { border-color: var(--muted); color: var(--muted); }
   .badge.fav  { border-color: var(--fav);  color: var(--fav); }
-  #tonight { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 18px; text-align: center; overflow-y: auto; }
+  #tonight { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 18px; text-align: center; overflow-y: auto; }
   #tonight .card {
     background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
     padding: 26px 22px; max-width: 340px; width: 100%; box-shadow: 0 6px 24px rgba(0,0,0,.07);
   }
+  #tonight > :first-child { margin-top: auto; }
+  #tonight > :last-child { margin-bottom: auto; }
   #tonight .cat { font-size: 34px; }
   #tonight h2 { margin: 8px 0 4px; font-size: 21px; }
   #tonight .sub { color: var(--muted); font-size: 14px; }
