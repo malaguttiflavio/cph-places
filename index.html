@@ -177,7 +177,7 @@
   #timeslider input { flex: 1; accent-color: var(--accent); }
   #attimelbl { font-size: 13.5px; font-weight: 600; min-width: 74px; text-align: right; }
   /* routes */
-  body.nofilters .chiprow, body.nofilters #counts, body.nofilters #timeplan { display: none; }
+  body.nofilters .chiprow, body.nofilters #countsrow, body.nofilters #timeplan { display: none; }
   .rwrap { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
   .rcard {
     background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px;
@@ -199,7 +199,15 @@
   .leaflet-popup-content { font: 14px/1.4 -apple-system, sans-serif; margin: 10px 12px; }
   .leaflet-popup-content b { font-size: 15px; }
   .plink { color: var(--accent); font-weight: 600; text-decoration: none; }
-  #counts { color: var(--muted); font-size: 12.5px; padding: 0 14px 6px; flex: none; }
+  #countsrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 6px; flex: none; }
+  #counts { color: var(--muted); font-size: 12.5px; min-width: 0; }
+  #filtbtn {
+    flex: none; border: 1.5px solid var(--line); background: var(--panel); color: var(--ink);
+    border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  #filtbtn.active { border-color: var(--accent); color: var(--accent); }
+  /* Folded: the chip rows go away and the map gets the room; the counts line and its button stay. */
+  body.folded .chiprow, body.folded #timeplan { display: none; }
   .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 </style>
 </head>
@@ -221,7 +229,7 @@
   <div class="chiprow" id="daychips"></div>
   <label id="timeslider"><input type="range" id="attime" min="0" max="1425" step="15"><span id="attimelbl"></span></label>
 </div>
-<div id="counts"></div>
+<div id="countsrow"><span id="counts"></span><button id="filtbtn" aria-expanded="true"></button></div>
 
 <main>
   <div class="view on" id="mapview"><div id="map"></div>
@@ -1385,6 +1393,27 @@ document.getElementById("importfile").onchange = (e) => {
   });
 };
 
+// ----- fold the filter rows -----
+// Folded by default so the map gets the screen; the choice is remembered per device.
+// While folded the button carries the number of active filters, so a narrowed map
+// never looks like the full one.
+let folded = true;
+try { folded = localStorage.getItem("cphPlacesFolded") !== "0"; } catch {}
+function paintFiltBtn() {
+  const n = catFilters.size + areaFilters.size + statusFilters.size + occasionFilters.size + (timeMode ? 1 : 0);
+  const b = document.getElementById("filtbtn");
+  document.body.classList.toggle("folded", folded);
+  b.textContent = folded ? `Filters${n ? " · " + n : ""} ▾` : "Hide filters ▴";
+  b.classList.toggle("active", folded && n > 0);
+  b.setAttribute("aria-expanded", String(!folded));
+}
+document.getElementById("filtbtn").onclick = () => {
+  folded = !folded;
+  try { localStorage.setItem("cphPlacesFolded", folded ? "1" : "0"); } catch {}
+  paintFiltBtn();
+  setTimeout(() => map.invalidateSize(), 60);
+};
+
 // ----- share with a friend -----
 // Sends the app link plus a copy of this device's state. The sync token lives under its
 // own localStorage key, so it is never part of store.data and never leaves the device.
@@ -1481,6 +1510,7 @@ function render() {
   document.getElementById("counts").textContent =
     `${n} of ${allPlaces().length} places · ${sv.filter(s => s === "beenplus").length} 👍 · ${sv.filter(s => s === "beenminus").length} 👎 · ${sv.filter(s => s === "fav").length} 🎈`
     + (noHours ? ` · ${noHours} without hours` : "");
+  paintFiltBtn();
   const rb = document.getElementById("restorebtn");
   const nh = store.data.hidden.length;
   rb.style.display = nh ? "" : "none";
