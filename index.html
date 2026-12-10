@@ -350,6 +350,7 @@ function normalizeArea(raw) {
 
 const store = {
   data: JSON.parse(localStorage.getItem("cphPlacesState") || "{}"),
+  // (custom places that have since become built-in are folded away by normalizeState)
   save() { localStorage.setItem("cphPlacesState", JSON.stringify(this.data)); syncPushSoon(); },
   status(id) { return this.data.statuses[id] || "want"; },
   setStatus(id, s) { this.data.statuses[id] = s; this.save(); },
@@ -365,9 +366,37 @@ function normalizeState(d) {
   d.names ||= {};   // per-place name overrides
   d.custom ||= [];  // places added in-app
   d.hidden ||= [];  // stock places the user deleted
+  foldBuiltins(d);
   return d;
 }
-normalizeState(store.data);
+// Places once added in the app can later move into places.js / places-bcn.js with the same
+// id. When that happens, retire the in-app copy so it isn't shown twice, carrying anything
+// that differs from the built-in entry (note, name, categories, area) into the per-place
+// overrides so no edit is lost. Idempotent: runs wherever state enters (load, sync, import).
+function foldBuiltins(d) {
+  const builtin = new Map();
+  const lists = typeof CITIES !== "undefined" ? Object.values(CITIES).map(c => c.places()) : [PLACES];
+  for (const list of lists) for (const p of list) builtin.set(p.id, p);
+  let moved = 0;
+  d.custom = d.custom.filter(c => {
+    const b = builtin.get(c.id);
+    if (!b) return true;
+    if (c.note && d.notes[c.id] == null) d.notes[c.id] = c.note;
+    if (c.name && c.name !== b.name && !d.names[c.id]) d.names[c.id] = c.name;
+    if (c.cats && c.cats.join() !== b.cats.join() && !d.cats[c.id]) d.cats[c.id] = c.cats;
+    if (c.area && c.area !== b.area && !d.areas[c.id]) d.areas[c.id] = c.area;
+    moved++;
+    return false;
+  });
+  return moved;
+}
+const isCustom = (p) => store.data.custom.some(x => x.id === p.id);
+{
+  const before = (store.data.custom || []).length;
+  normalizeState(store.data);
+  if (store.data.custom.length !== before) localStorage.setItem("cphPlacesState", JSON.stringify(store.data));
+}
+
 // Legacy migration: plain "been" predates the liked/disliked split.
 if (Object.values(store.data.statuses).includes("been")) {
   for (const [k, v] of Object.entries(store.data.statuses)) if (v === "been") store.data.statuses[k] = "beenplus";
@@ -381,7 +410,7 @@ function effArea(p) {
   return o || normalizeArea(p.area) || p.area || "Indre By";
 }
 function setArea(p, area) {
-  if (p.id.startsWith("c")) p.area = area;      // custom place: edit in place
+  if (isCustom(p)) p.area = area;              // custom place: edit in place
   else store.data.areas[p.id] = area;           // stock place: override
   store.save();
 }
@@ -391,7 +420,7 @@ function effCats(p) {
   return c.length ? c : ["other"];
 }
 function setCats(p, cats) {
-  if (p.id.startsWith("c")) { p.cats = cats; }  // custom place: edit in place
+  if (isCustom(p)) { p.cats = cats; }           // custom place: edit in place
   else { store.data.cats[p.id] = cats; }        // stock place: override
   store.save();
 }
@@ -400,7 +429,7 @@ function effName(p) { return store.data.names[p.id] || p.name; }
 function setName(p, name) {
   name = name.trim();
   if (!name) return;
-  if (p.id.startsWith("c")) p.name = name;                 // custom place: edit in place
+  if (isCustom(p)) p.name = name;                          // custom place: edit in place
   else if (name === p.name) delete store.data.names[p.id]; // back to the stock name: drop override
   else store.data.names[p.id] = name;                      // stock place: override
   store.save();
@@ -913,7 +942,7 @@ function openSheet(id) {
   sheet.querySelector("#closesheet").onclick = closeSheet;
   sheet.querySelector("#delplace").onclick = () => {
     if (confirm(`Delete "${effName(p)}" from the app?`)) {
-      if (p.id.startsWith("c")) store.data.custom = store.data.custom.filter(x => x.id !== p.id);
+      if (isCustom(p)) store.data.custom = store.data.custom.filter(x => x.id !== p.id);
       else store.data.hidden.push(p.id);
       store.save(); closeSheet();
     }
@@ -1386,11 +1415,49 @@ async function unpackShare(code) {
   const raw = code[0] === "z" ? await pipeBytes(bytes, new DecompressionStream("deflate-raw")) : bytes;
   return JSON.parse(new TextDecoder().decode(raw));
 }
+// Ratings packed by status: {f: ["p1.3.a,c…"]} — ids grouped by their letter, sorted, and
+// written as base-36 gaps from the previous id. Ids of any other shape ride along as-is
+// after the packed string. Roughly halves the biggest part of the link.
+const ST_SHORT = { fav: "f", beenplus: "p", beenminus: "m", want: "w" };
+const ST_LONG = Object.fromEntries(Object.entries(ST_SHORT).map(([k, v]) => [v, k]));
+function packIds(ids) {
+  const by = {}, raw = [];
+  for (const id of ids) {
+    const m = id.match(/^([a-z])(\d+)$/);
+    if (m && String(+m[2]) === m[2] && Number.isSafeInteger(+m[2])) (by[m[1]] ||= []).push(+m[2]);
+    else raw.push(id);
+  }
+  const groups = Object.entries(by).map(([k, ns]) => {
+    ns.sort((a, b) => a - b);
+    let prev = 0;
+    return k + ns.map(n => { const d = (n - prev).toString(36); prev = n; return d; }).join(".");
+  });
+  return [groups.join(","), ...raw];
+}
+function unpackIds([packed, ...raw]) {
+  const ids = [...raw];
+  for (const g of (packed || "").split(",")) {
+    if (!g) continue;
+    let prev = 0;
+    for (const d of g.slice(1).split(".")) { prev += parseInt(d, 36); ids.push(g[0] + prev); }
+  }
+  return ids;
+}
+function packStatuses(st) {
+  const by = {};
+  for (const [id, v] of Object.entries(st)) (by[ST_SHORT[v] || v] ||= []).push(id);
+  return Object.fromEntries(Object.entries(by).map(([k, ids]) => [k, packIds(ids)]));
+}
+function unpackStatuses(t) {
+  const st = {};
+  for (const [k, arr] of Object.entries(t || {})) for (const id of unpackIds(arr)) st[id] = ST_LONG[k] || k;
+  return st;
+}
 function shareState(withNotes, from) {
-  const d = store.data, o = { v: 1 };
+  const d = store.data, o = { v: 2 };
   if (from) o.from = from;
   const put = (k, v) => { if (Array.isArray(v) ? v.length : Object.keys(v).length) o[k] = v; };
-  put("s", d.statuses);
+  put("t", packStatuses(d.statuses));
   if (withNotes) put("n", d.notes);
   put("c", d.cats); put("a", d.areas); put("m", d.names);
   put("x", d.custom.map(c => withNotes ? c : { ...c, note: "" }));
@@ -1448,7 +1515,7 @@ async function receiveShare(code) {
   let o;
   try { o = await unpackShare(code); } catch { alert("This share link looks broken — ask for a new one."); return; }
   const incoming = normalizeState({
-    statuses: o.s, notes: o.n, cats: o.c, areas: o.a, names: o.m, custom: o.x, hidden: [],
+    statuses: o.t ? unpackStatuses(o.t) : o.s, notes: o.n, // v1 links carried plain "s" cats: o.c, areas: o.a, names: o.m, custom: o.x, hidden: [],
   });
   const n = statusCounts(incoming.statuses);
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
@@ -1457,7 +1524,7 @@ async function receiveShare(code) {
   sheet.innerHTML = `
     <h2>📥 ${o.from ? esc(o.from) + " shared" : "Shared"} places with you</h2>
     <div class="sub">${n.fav} 🎈 favourites, ${n.tried} been, ${n.want} ❔ to try,
-      ${incoming.custom.length} extra places, ${Object.keys(incoming.notes).length} notes.
+      ${incoming.custom.length ? incoming.custom.length + " extra places, " : ""}${Object.keys(incoming.notes).length} notes.
       Anything you've already rated stays as you have it.</div>
     <div class="row">
       <button class="btn" id="rx-add">Add to my map</button>
