@@ -236,6 +236,7 @@
         <button class="btn ghost" id="exportbtn">Export my data</button>
         <label class="btn ghost" style="display:inline-block;">Import<input type="file" id="importfile" accept=".json" style="display:none"></label>
       </div>
+      <button class="btn ghost" id="sharebtn">📤 Share with a friend</button>
       <button class="btn ghost" id="restorebtn" style="display:none"></button>
       <button class="btn ghost" id="syncbtn">☁️ Set up device sync</button>
       <div class="hint" id="syncstatus"></div>
@@ -1298,13 +1299,88 @@ document.getElementById("importfile").onchange = (e) => {
   const f = e.target.files[0];
   if (!f) return;
   f.text().then(t => {
-    try {
-      store.data = JSON.parse(t);
-      normalizeState(store.data);
+    let incoming;
+    try { incoming = normalizeState(JSON.parse(t)); }
+    catch { alert("Not a valid backup file"); return; }
+    e.target.value = ""; // let the same file be picked again
+    const mine = store.data;
+    const hasOwn = Object.keys(mine.statuses).length || Object.keys(mine.notes).length || mine.custom.length;
+    if (incoming.shared && hasOwn) {
+      // A friend's file: add their picks without touching anything already rated here.
+      store.data = mergeStates(incoming, mine);
+      store.save(); render(); alert("Added the shared places ✓ — your own ratings and notes are kept");
+    } else {
+      delete incoming.shared;
+      store.data = incoming;
       store.save(); render(); alert("Imported ✓");
     }
-    catch { alert("Not a valid backup file"); }
   });
+};
+
+// ----- share with a friend -----
+// Sends the app link plus a copy of this device's state. The sync token lives under its
+// own localStorage key, so it is never part of store.data and never leaves the device.
+const appLink = () => location.origin + location.pathname;
+function shareFile(withNotes) {
+  const d = JSON.parse(JSON.stringify(store.data));
+  if (!withNotes) {
+    d.notes = {};
+    d.custom.forEach(c => { c.note = ""; });
+  }
+  d.shared = { at: new Date().toISOString().slice(0, 10) };
+  return new File([JSON.stringify(d, null, 2)], "cph-places-shared.json", { type: "application/json" });
+}
+function downloadFile(f) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(f);
+  a.download = f.name;
+  a.click();
+}
+document.getElementById("sharebtn").onclick = () => {
+  const wrap = document.getElementById("sheetwrap");
+  const sheet = document.getElementById("sheet");
+  const s = store.data.statuses;
+  const n = { fav: 0, tried: 0, want: 0 };
+  for (const v of Object.values(s)) { if (v === "fav") n.fav++; else if (v === "want") n.want++; else n.tried++; }
+  sheet.innerHTML = `
+    <h2>📤 Share with a friend</h2>
+    <div class="sub">Sends the app link and a file with your ratings (${n.fav} 🎈, ${n.tried} been, ${n.want} ❔ marked),
+      ${store.data.custom.length} added places and edits. Your sync token is never included.</div>
+    <label class="lbl" style="display:flex;gap:8px;align-items:center;margin-top:12px;">
+      <input type="checkbox" id="sh-notes" checked> Include my notes (${Object.keys(store.data.notes).length})
+    </label>
+    <p class="lbl">What your friend does</p>
+    <div class="hint">1. Open the link in Safari → Share → <b>Add to Home Screen</b>.<br>
+      2. In the app: <b>Tonight → Import</b>, pick the file. If they've already rated places, theirs are kept.</div>
+    <div class="row">
+      <button class="btn" id="sh-go">Share</button>
+      <button class="btn ghost" id="sh-link">Copy link only</button>
+      <button class="btn ghost" id="closesheet">Close</button>
+    </div>
+    <div class="hint" id="sh-msg"></div>`;
+  const msg = sheet.querySelector("#sh-msg");
+  const text = "My Copenhagen places 🗺️ Open the link in Safari → Share → Add to Home Screen. " +
+    "Then in the app tap Tonight → Import and pick the attached file.";
+  sheet.querySelector("#closesheet").onclick = closeSheet;
+  sheet.querySelector("#sh-link").onclick = async () => {
+    try { await navigator.clipboard.writeText(appLink()); msg.textContent = "Link copied ✓"; }
+    catch { msg.textContent = appLink(); }
+  };
+  sheet.querySelector("#sh-go").onclick = async () => {
+    const f = shareFile(sheet.querySelector("#sh-notes").checked);
+    const payload = { title: "CPH Places", text: text + "\n" + appLink(), files: [f] };
+    if (navigator.canShare && navigator.canShare(payload)) {
+      try { await navigator.share(payload); closeSheet(); }
+      catch (err) { if (err.name !== "AbortError") msg.textContent = "Couldn't share: " + err.message; }
+      return;
+    }
+    // No file sharing here (most desktop browsers): save the file and copy the message instead.
+    downloadFile(f);
+    try { await navigator.clipboard.writeText(text + "\n" + appLink()); msg.textContent = "File saved and message copied — send both to your friend"; }
+    catch { msg.textContent = "File saved — send it with this link: " + appLink(); }
+  };
+  wrap.classList.add("on");
+  wrap.onclick = (e) => { if (e.target === wrap) closeSheet(); };
 };
 
 // ----- nav / search -----
